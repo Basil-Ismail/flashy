@@ -1,0 +1,547 @@
+{
+  "user": {
+    "login": "Basil-Ismail",
+    "name": "Basil Ismail",
+    "bio": "Proton⚛️\r\n\"Some people chase electrons. I align with protons — positive, stable, and stubbornly fundamental. My code? It’s just atomic structure in ASCII.\"",
+    "avatar_url": "https://avatars.githubusercontent.com/u/107148738?v=4",
+    "public_repos": 51,
+    "followers": 42,
+    "following": 39,
+    "created_at": "2022-06-08T19:38:42Z",
+    "html_url": "https://github.com/Basil-Ismail"
+  },
+  "repos": [
+    {
+      "name": "system-design-notes",
+      "description": "Notes of the book System Desgin Interview - An Insider's Guide",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 83049,
+      "updated_at": "2026-06-24T14:49:07Z",
+      "fork": true,
+      "html_url": "https://github.com/Basil-Ismail/system-design-notes",
+      "topics": []
+    },
+    {
+      "name": "42_examshell",
+      "description": "42_examshell – Updated with New Subject Support  A practice exam shell for 42 school students to simulate the official exam environment. Now updated with a new subject and exercises through Rank 02, Rank 03, and Rank 04, helping you prepare more effectively for 42 exams.  🚀 Practice tool to sharpen your skills before the real exam  🆕 New subject",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 440,
+      "updated_at": "2026-06-14T11:18:32Z",
+      "fork": true,
+      "html_url": "https://github.com/Basil-Ismail/42_examshell",
+      "topics": []
+    },
+    {
+      "name": "IEEE",
+      "description": null,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 0,
+      "updated_at": "2025-11-06T07:48:14Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/IEEE",
+      "topics": []
+    },
+    {
+      "name": "Meteor-Madness",
+      "description": null,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 0,
+      "updated_at": "2025-10-04T11:43:37Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Meteor-Madness",
+      "topics": []
+    },
+    {
+      "name": "NasaSpaceApp",
+      "description": null,
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 58084,
+      "updated_at": "2025-10-04T06:29:25Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/NasaSpaceApp",
+      "topics": []
+    },
+    {
+      "name": "NasaApp-FE",
+      "description": null,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 0,
+      "updated_at": "2025-10-03T08:38:02Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/NasaApp-FE",
+      "topics": []
+    },
+    {
+      "name": "CPP_modules_42",
+      "description": null,
+      "language": "C++",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 1606,
+      "updated_at": "2025-10-03T07:21:34Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/CPP_modules_42",
+      "topics": [
+        "cpp98",
+        "educational-project"
+      ]
+    },
+    {
+      "name": "2048",
+      "description": null,
+      "language": "C",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 25,
+      "updated_at": "2025-10-03T07:21:33Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/2048",
+      "topics": []
+    },
+    {
+      "name": "push_swap",
+      "description": null,
+      "language": "C",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 37,
+      "updated_at": "2025-10-03T07:21:32Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/push_swap",
+      "topics": []
+    },
+    {
+      "name": "Philosophers",
+      "description": null,
+      "language": "C",
+      "stargazers_count": 3,
+      "forks_count": 0,
+      "size": 162,
+      "updated_at": "2025-10-03T07:21:31Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Philosophers",
+      "topics": []
+    },
+    {
+      "name": "so_long",
+      "description": null,
+      "language": "C",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 1315,
+      "updated_at": "2025-10-03T07:21:30Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/so_long",
+      "topics": []
+    },
+    {
+      "name": "libft",
+      "description": null,
+      "language": "C",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 15,
+      "updated_at": "2025-10-03T07:21:29Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/libft",
+      "topics": []
+    },
+    {
+      "name": "mini-talk",
+      "description": null,
+      "language": "C",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 108,
+      "updated_at": "2025-10-03T07:21:28Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/mini-talk",
+      "topics": []
+    },
+    {
+      "name": "Multiple-files",
+      "description": null,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 0,
+      "updated_at": "2025-09-20T15:33:40Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Multiple-files",
+      "topics": []
+    },
+    {
+      "name": "Tutorial",
+      "description": null,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 1,
+      "updated_at": "2025-09-20T15:17:58Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Tutorial",
+      "topics": []
+    },
+    {
+      "name": "Tuto",
+      "description": null,
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 0,
+      "updated_at": "2025-09-13T15:25:43Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Tuto",
+      "topics": []
+    },
+    {
+      "name": "Basil-ismail",
+      "description": "Config files for my GitHub profile.",
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 40,
+      "updated_at": "2025-09-12T17:03:29Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Basil-ismail",
+      "topics": [
+        "config",
+        "github-config"
+      ]
+    },
+    {
+      "name": "Inception",
+      "description": "A Project at 42 Amman that focuses on building our own Docker infrastructure",
+      "language": "PHP",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 25,
+      "updated_at": "2025-07-26T16:04:17Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Inception",
+      "topics": [
+        "devops",
+        "docker",
+        "docker-compose",
+        "educational-project"
+      ]
+    },
+    {
+      "name": "eat-n-split",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 157,
+      "updated_at": "2025-07-12T21:44:44Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/eat-n-split",
+      "topics": []
+    },
+    {
+      "name": "Pizza-menu-old-project-",
+      "description": "This project was just a reminder for something I've built in the past. Good old days :3 ",
+      "language": "CSS",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size": 561,
+      "updated_at": "2025-07-11T20:01:53Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Pizza-menu-old-project-",
+      "topics": []
+    },
+    {
+      "name": "JS-project",
+      "description": "Just practcing Git & Git Hub",
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 32,
+      "updated_at": "2025-07-10T12:08:21Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/JS-project",
+      "topics": []
+    },
+    {
+      "name": "finance",
+      "description": "CS50 Week 9",
+      "language": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 14,
+      "updated_at": "2025-07-10T12:08:17Z",
+      "fork": true,
+      "html_url": "https://github.com/Basil-Ismail/finance",
+      "topics": []
+    },
+    {
+      "name": "MyBlog",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 14,
+      "updated_at": "2025-07-10T12:08:15Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/MyBlog",
+      "topics": []
+    },
+    {
+      "name": "Secrets-",
+      "description": null,
+      "language": "EJS",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 28,
+      "updated_at": "2025-07-10T12:08:12Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Secrets-",
+      "topics": []
+    },
+    {
+      "name": "TodoList",
+      "description": "First FullStack project",
+      "language": "EJS",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 30,
+      "updated_at": "2025-07-10T12:08:08Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/TodoList",
+      "topics": []
+    },
+    {
+      "name": "CellCall",
+      "description": "A social media Web application. ",
+      "language": "EJS",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 37,
+      "updated_at": "2025-07-10T12:08:06Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/CellCall",
+      "topics": []
+    },
+    {
+      "name": "First-React-Practice",
+      "description": null,
+      "language": "HTML",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 179,
+      "updated_at": "2025-07-10T12:08:05Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/First-React-Practice",
+      "topics": []
+    },
+    {
+      "name": "Calculator",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 178,
+      "updated_at": "2025-07-10T12:08:04Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Calculator",
+      "topics": []
+    },
+    {
+      "name": "FIrstVHDL-Project",
+      "description": null,
+      "language": "VHDL",
+      "stargazers_count": 2,
+      "forks_count": 0,
+      "size": 0,
+      "updated_at": "2025-07-10T12:08:04Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/FIrstVHDL-Project",
+      "topics": []
+    },
+    {
+      "name": "ReactP",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 2572,
+      "updated_at": "2025-07-10T12:08:03Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/ReactP",
+      "topics": []
+    },
+    {
+      "name": "Tawasol-Server",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 35,
+      "updated_at": "2025-07-10T12:07:59Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Tawasol-Server",
+      "topics": []
+    },
+    {
+      "name": "Notaty-Server",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 11,
+      "updated_at": "2025-07-10T12:07:58Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Notaty-Server",
+      "topics": []
+    },
+    {
+      "name": "Notaty-Client",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 16,
+      "updated_at": "2025-07-10T12:07:57Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Notaty-Client",
+      "topics": []
+    },
+    {
+      "name": "New-Project",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 21,
+      "updated_at": "2025-07-10T12:07:56Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/New-Project",
+      "topics": []
+    },
+    {
+      "name": "NO2-ML",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 653,
+      "updated_at": "2025-07-10T12:07:55Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/NO2-ML",
+      "topics": []
+    },
+    {
+      "name": "100DaysOfPython",
+      "description": null,
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 39,
+      "updated_at": "2025-07-10T12:07:54Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/100DaysOfPython",
+      "topics": []
+    },
+    {
+      "name": "Java-University-Course",
+      "description": null,
+      "language": "Java",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 4,
+      "updated_at": "2025-07-10T12:07:54Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/Java-University-Course",
+      "topics": []
+    },
+    {
+      "name": "DataScience-",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 4,
+      "updated_at": "2025-07-10T12:07:53Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/DataScience-",
+      "topics": []
+    },
+    {
+      "name": "HowReactWorks",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 269,
+      "updated_at": "2025-07-10T12:07:52Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/HowReactWorks",
+      "topics": []
+    },
+    {
+      "name": "ReactQuiz",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size": 191,
+      "updated_at": "2025-07-10T12:07:51Z",
+      "fork": false,
+      "html_url": "https://github.com/Basil-Ismail/ReactQuiz",
+      "topics": []
+    }
+  ],
+  "briefing": {
+    "sectorTitle": "PROTON CORE EXPANSE",
+    "spectralSummary": "Anchored by Basil Ismail's stable Class P-51 proton star, this twenty-eight-world system unites ironclad forty-two School C and C++ forge worlds with bold space-hackathon oceans and towering documentation giants. Guided by the belief that code is atomic structure in ASCII, every orbit balances stubborn fundamentals with ambitious systems craft.",
+    "planetNotes": {
+      "NasaSpaceApp": "A sprawling TypeScript ionized ocean spanning fifty-eight thousand kilobytes, where deep orbital telemetry surges across sunlit continental shelves.",
+      "Philosophers": "The brightest C forge world in the sector, tempering concurrency and deadlock discipline inside dense metallic threads under steady gravity.",
+      "CPP_modules_42": "An industrial C++ foundry carved with object-oriented tectonics, forged across demanding forty-two School engineering trials.",
+      "so_long": "An orbiting forge world forged in C, carrying 1 star and 1.3K KB of orbital mass.",
+      "mini-talk": "An orbiting forge world forged in C, carrying 1 star and 108 KB of orbital mass.",
+      "push_swap": "A compact, razor-sharp algorithmic world where minimal instruction sequences orbit in relentlessly tuned precision."
+    },
+    "soloScript": "Welcome to the Proton Core Expanse, star system of Basil Ismail. <short pause> Positive, stable, and stubbornly fundamental, this Class P-51 core anchors relentless C forge worlds like Philosophers, push swap, and forty-two exam shell. Beyond them rise NASA Space App and the amber giant of system design notes. <short pause> Atomic structure in ASCII.",
+    "duetTurns": [
+      {
+        "speaker": "Nova",
+        "style": "awestruck observatory lead",
+        "text": "Orion, lock sensors on Basil Ismail's Proton Core. <short pause> That isn't hype driving this galaxy, it's pure fundamental engineering."
+      },
+      {
+        "speaker": "Orion",
+        "style": "energized telemetry analyst",
+        "text": "Confirmed, Nova. Philosophers, push swap, and the CPP modules burn white-hot from forty-two School forge trials, stubbornly built from first principles."
+      },
+      {
+        "speaker": "Nova",
+        "style": "curious and vivid",
+        "text": "And out past Meteor Madness, NASA Space App forms an ionized ocean beside the towering amber giant of system design notes."
+      },
+      {
+        "speaker": "Orion",
+        "style": "warm, punchy sign-off",
+        "text": "Positive, stable, unforgettable. <short pause> That is atomic structure written in ASCII."
+      }
+    ]
+  },
+  "audioUrls": {
+    "solo": "/featured/basil-ismail-solo.wav",
+    "duet": "/featured/basil-ismail-duet.wav"
+  },
+  "soloVoice": "Sadaltager",
+  "generatedAt": "2026-12-25T17:44:46.449Z"
+}

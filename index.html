@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROTON ATLAS — 3D Developer Star Atlas</title>
+    <meta
+      name="description"
+      content="Explore any GitHub developer profile as an interactive 3D Keplerian star system with audio-reactive stellar plasma, voice telemetry logs, and Cinema Tour framing."
+    />
+    <meta property="og:title" content="PROTON ATLAS — 3D Developer Star Atlas" />
+    <meta
+      property="og:description"
+      content="Transform any GitHub username into a living orbital star system with narrated flyby tours."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#05070B" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='35%25'%3E%3Cstop offset='0' stop-color='%23FFF5D4'/%3E%3Cstop offset='0.5' stop-color='%23F7B955'/%3E%3Cstop offset='1' stop-color='%23EE6344'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='16' fill='%2305070B'/%3E%3Ccircle cx='16' cy='16' r='9' fill='url(%23g)'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%2338D6E8' stroke-opacity='0.65' transform='rotate(-22 16 16)'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="galaxy-canvas" aria-label="Interactive 3D developer star system"></canvas>
+    <div id="planet-labels-layer" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Cinema Mode letterbox & minimalist director overlay -->
+    <div class="cinema-bar cinema-bar-top" aria-hidden="true">
+      <div class="cinema-stamp">
+        <span class="cinema-stamp-title">PROTON ATLAS</span>
+        <span id="cinema-sector-label" class="cinema-stamp-sector">SECTOR OBSERVATION</span>
+      </div>
+      <button id="exit-cinema-btn" class="cinema-exit-btn" type="button" aria-label="Exit Cinema Tour">
+        EXIT CINEMA <kbd>ESC</kbd>
+      </button>
+    </div>
+    <div class="cinema-bar cinema-bar-bottom" aria-hidden="true">
+      <p id="cinema-subtitle" class="cinema-subtitle"></p>
+    </div>
+
+    <!-- Main Observatory Chrome -->
+    <header id="top-hud" class="hud-top">
+      <div class="brand-lockup">
+        <span class="brand-emblem" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <h1>PROTON ATLAS</h1>
+          <span class="brand-sub">ORBITAL CODE OBSERVATORY</span>
+        </div>
+      </div>
+
+      <form id="username-form" class="search-shell" autocomplete="off">
+        <span class="search-prefix" aria-hidden="true">@</span>
+        <input
+          id="username-input"
+          type="text"
+          name="username"
+          placeholder="Enter GitHub callsign..."
+          value="Basil-Ismail"
+          spellcheck="false"
+          aria-label="GitHub username"
+        />
+        <button id="warp-submit-btn" type="submit" class="btn-warp">
+          <span>WARP</span>
+        </button>
+      </form>
+
+      <nav class="preset-strip" aria-label="Featured star systems">
+        <button id="preset-basil" type="button" class="preset-chip is-active" data-user="Basil-Ismail">
+          Basil-Ismail
+        </button>
+        <button id="preset-torvalds" type="button" class="preset-chip" data-user="torvalds">
+          torvalds
+        </button>
+        <button id="preset-karpathy" type="button" class="preset-chip" data-user="karpathy">
+          karpathy
+        </button>
+        <button id="preset-evan" type="button" class="preset-chip" data-user="yyx990803">
+          yyx990803
+        </button>
+      </nav>
+
+      <div class="hud-actions">
+        <button
+          id="toggle-constellations-btn"
+          type="button"
+          class="icon-action is-active"
+          title="Toggle orbital constellation filaments"
+          aria-pressed="true"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="5" cy="18" r="2.2" />
+            <circle cx="12" cy="7" r="2.2" />
+            <circle cx="19" cy="14" r="2.2" />
+            <path d="M6.6 16.2 10.6 9.1M13.6 8.8l3.9 3.6" />
+          </svg>
+          <span>Links</span>
+        </button>
+
+        <button
+          id="share-link-btn"
+          type="button"
+          class="icon-action"
+          title="Copy shareable orbit link"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>Share</span>
+        </button>
+
+        <button id="cinema-tour-btn" type="button" class="btn-cinema" title="Launch Cinema Tour (C)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Cinema Tour</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Celestial Telemetry Drawer (Right) -->
+    <aside id="telemetry-drawer" class="telemetry-panel" aria-live="polite">
+      <div id="system-telemetry-view" class="telemetry-view">
+        <div class="telemetry-head">
+          <div class="avatar-ring">
+            <img id="dev-avatar" src="" alt="" />
+          </div>
+          <div class="identity-meta">
+            <span id="star-spectral-class" class="mono-kicker">CLASS P-51 // PROTON CORE</span>
+            <h2 id="dev-display-name">Basil Ismail</h2>
+            <a id="dev-profile-link" class="handle-link" href="https://github.com/Basil-Ismail" target="_blank" rel="noopener noreferrer">
+              @Basil-Ismail
+            </a>
+          </div>
+        </div>
+
+        <p id="sector-title-label" class="sector-title">PROTON HORIZON</p>
+        <p id="spectral-summary-text" class="summary-copy">
+          Initializing orbital cartography and analyzing repository mass distribution...
+        </p>
+
+        <div class="metric-row">
+          <div class="metric-cell">
+            <span id="metric-repos" class="metric-val">—</span>
+            <span class="metric-lbl">REPOS</span>
+          </div>
+          <div class="metric-cell">
+            <span id="metric-stars" class="metric-val">—</span>
+            <span class="metric-lbl">STARS</span>
+          </div>
+          <div class="metric-cell">
+            <span id="metric-followers" class="metric-val">—</span>
+            <span class="metric-lbl">FOLLOWERS</span>
+          </div>
+        </div>
+
+        <div class="spectrum-block">
+          <div class="spectrum-header">
+            <span class="mono-kicker">SPECTRAL COMPOSITION</span>
+            <span id="mapped-worlds-count" class="mono-dim">— WORLDS</span>
+          </div>
+          <div id="language-spectrum-bar" class="spectrum-bar"></div>
+          <div id="language-legend" class="spectrum-legend"></div>
+        </div>
+
+        <div class="flagship-list-block">
+          <span class="mono-kicker">FLAGSHIP ORBITS</span>
+          <div id="flagship-buttons" class="flagship-chips"></div>
+        </div>
+      </div>
+
+      <div id="planet-telemetry-view" class="telemetry-view is-hidden">
+        <div class="planet-head-row">
+          <span id="planet-archetype-tag" class="archetype-tag">FORGE WORLD</span>
+          <button id="reset-camera-btn" type="button" class="btn-release">
+            Release Orbit
+          </button>
+        </div>
+
+        <h2 id="planet-name" class="planet-title">Philosophers</h2>
+        <p id="planet-note" class="summary-copy"></p>
+
+        <div class="metric-row">
+          <div class="metric-cell">
+            <span id="planet-stars" class="metric-val">—</span>
+            <span class="metric-lbl">STARS</span>
+          </div>
+          <div class="metric-cell">
+            <span id="planet-forks" class="metric-val">—</span>
+            <span class="metric-lbl">FORKS</span>
+          </div>
+          <div class="metric-cell">
+            <span id="planet-mass" class="metric-val">—</span>
+            <span class="metric-lbl">MASS KB</span>
+          </div>
+        </div>
+
+        <div class="planet-meta-grid">
+          <div class="planet-meta-item">
+            <span class="mono-kicker">PRIMARY ELEMENT</span>
+            <span id="planet-language" class="meta-val">C</span>
+          </div>
+          <div class="planet-meta-item">
+            <span class="mono-kicker">ORBITAL RADIUS</span>
+            <span id="planet-orbit-au" class="meta-val">1.38 AU</span>
+          </div>
+        </div>
+
+        <a
+          id="planet-repo-link"
+          class="btn-external"
+          href="https://github.com/Basil-Ismail"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Inspect Repository
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Bottom-Left Audio Log & Teleprompter Console -->
+    <section id="narrator-console" class="narrator-panel" aria-label="Observatory Audio Log">
+      <div class="narrator-top">
+        <button id="play-narration-btn" type="button" class="btn-play" aria-label="Play observatory narration">
+          <svg id="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <polygon points="7,5 19,12 7,19" />
+          </svg>
+          <svg id="pause-icon" class="is-hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <rect x="6" y="5" width="4.5" height="14" rx="1" />
+            <rect x="13.5" y="5" width="4.5" height="14" rx="1" />
+          </svg>
+        </button>
+
+        <div class="narrator-meta">
+          <div class="narrator-title-row">
+            <span class="mono-kicker">OBSERVATORY AUDIO LOG</span>
+            <span id="audio-status-label" class="audio-status">READY</span>
+          </div>
+          <div class="voice-switch" role="group" aria-label="Narration voice mode">
+            <button id="mode-solo-btn" type="button" class="voice-opt is-active" data-mode="solo">
+              Solo Astronomer
+            </button>
+            <button id="mode-duet-btn" type="button" class="voice-opt" data-mode="duet">
+              Dual-Host Comms
+            </button>
+          </div>
+        </div>
+
+        <canvas id="audio-visualizer" width="112" height="36" aria-hidden="true"></canvas>
+
+        <div class="narrator-utility">
+          <button
+            id="ambient-audio-btn"
+            type="button"
+            class="mini-icon-btn"
+            title="Toggle ambient deep-space hum"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
+            </svg>
+          </button>
+          <button
+            id="studio-key-btn"
+            type="button"
+            class="mini-icon-btn"
+            title="Optional custom key for live voice synthesis"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="caption-strip">
+        <p id="narration-caption" class="caption-text">
+          Select Play to hear the orbital briefing for this star system.
+        </p>
+      </div>
+
+      <div id="studio-key-popover" class="key-popover is-hidden" role="dialog" aria-label="Custom Narration Key">
+        <span class="mono-kicker">CUSTOM NARRATION KEY (SESSION ONLY)</span>
+        <p class="popover-copy">
+          Featured star systems play high-fidelity studio recordings immediately. Supply your own key to synthesize bespoke audio logs for any GitHub callsign in memory.
+        </p>
+        <div class="key-row">
+          <input
+            id="studio-key-input"
+            type="password"
+            placeholder="Paste API key..."
+            autocomplete="off"
+          />
+          <button id="studio-key-save-btn" type="button" class="btn-save-key">Save</button>
+          <button id="studio-key-clear-btn" type="button" class="btn-release">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="status-indicator" class="status-indicator is-hidden" role="status">
+      <span class="status-spinner"></span>
+      <span id="status-text">Aligning star charts...</span>
+    </div>
+
+    <div id="toast-banner" class="toast-banner is-hidden" role="status" aria-live="polite"></div>
+
+    <p class="orbit-hint">Drag to orbit &middot; Scroll to zoom &middot; Click any world &middot; <kbd>C</kbd> Cinema Tour</p>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

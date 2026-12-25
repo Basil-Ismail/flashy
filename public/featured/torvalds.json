@@ -1,0 +1,210 @@
+{
+  "user": {
+    "login": "torvalds",
+    "name": "Linus Torvalds",
+    "bio": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+    "public_repos": 13,
+    "followers": 335679,
+    "following": 0,
+    "created_at": "2011-09-03T15:26:22Z",
+    "html_url": "https://github.com/torvalds"
+  },
+  "repos": [
+    {
+      "name": "linux",
+      "description": "Linux kernel source tree",
+      "language": "C",
+      "stargazers_count": 257835,
+      "forks_count": 66836,
+      "size": 6574972,
+      "updated_at": "2026-12-25T17:36:22Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/linux",
+      "topics": []
+    },
+    {
+      "name": "test-tlb",
+      "description": "Stupid memory latency and TLB tester",
+      "language": "C",
+      "stargazers_count": 1101,
+      "forks_count": 224,
+      "size": 19,
+      "updated_at": "2026-12-25T17:12:34Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/test-tlb",
+      "topics": []
+    },
+    {
+      "name": "AudioNoise",
+      "description": "Random digital audio effects",
+      "language": "C",
+      "stargazers_count": 4552,
+      "forks_count": 234,
+      "size": 1428,
+      "updated_at": "2026-12-25T14:40:43Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/AudioNoise",
+      "topics": []
+    },
+    {
+      "name": "makera-pcb",
+      "description": "Turn KiCad Gerber + drill files into ready-to-mill G-code for the Makera Carvera Air. Isolation milling, drilling & outline cutting with 2D/3D preview, tool library, AI config check, guided workflow & direct machine control — no FlatCAM needed.",
+      "language": null,
+      "stargazers_count": 85,
+      "forks_count": 4,
+      "size": 1681,
+      "updated_at": "2026-12-25T11:05:49Z",
+      "fork": true,
+      "html_url": "https://github.com/torvalds/makera-pcb",
+      "topics": []
+    },
+    {
+      "name": "GuitarPedal",
+      "description": "Linus learns analog circuits",
+      "language": "C",
+      "stargazers_count": 2579,
+      "forks_count": 148,
+      "size": 19391,
+      "updated_at": "2026-12-25T07:15:39Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/GuitarPedal",
+      "topics": []
+    },
+    {
+      "name": "uemacs",
+      "description": "Random version of microemacs with my private modificatons",
+      "language": "C",
+      "stargazers_count": 2224,
+      "forks_count": 336,
+      "size": 758,
+      "updated_at": "2026-12-24T23:39:36Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/uemacs",
+      "topics": []
+    },
+    {
+      "name": "libgit2",
+      "description": "A cross-platform, linkable library implementation of Git that you can use in your application.",
+      "language": "C",
+      "stargazers_count": 406,
+      "forks_count": 28,
+      "size": 62768,
+      "updated_at": "2026-12-23T20:50:07Z",
+      "fork": true,
+      "html_url": "https://github.com/torvalds/libgit2",
+      "topics": []
+    },
+    {
+      "name": "pesconvert",
+      "description": "Brother PES file converter",
+      "language": "C",
+      "stargazers_count": 598,
+      "forks_count": 79,
+      "size": 17,
+      "updated_at": "2026-12-23T18:59:23Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/pesconvert",
+      "topics": []
+    },
+    {
+      "name": "libdc-for-dirk",
+      "description": "Only use for syncing with Dirk, don't use for anything else",
+      "language": "C",
+      "stargazers_count": 416,
+      "forks_count": 52,
+      "size": 3743,
+      "updated_at": "2026-12-23T18:59:20Z",
+      "fork": true,
+      "html_url": "https://github.com/torvalds/libdc-for-dirk",
+      "topics": []
+    },
+    {
+      "name": "1590A",
+      "description": "Random odd guitar pedal design in kicad",
+      "language": "OpenSCAD",
+      "stargazers_count": 592,
+      "forks_count": 23,
+      "size": 10882,
+      "updated_at": "2026-12-23T18:59:18Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/1590A",
+      "topics": []
+    },
+    {
+      "name": "ScrollWheel",
+      "description": "Minimalist RP2350 magnetic sensor scroll wheel toy project",
+      "language": "C",
+      "stargazers_count": 393,
+      "forks_count": 15,
+      "size": 15,
+      "updated_at": "2026-12-23T18:59:15Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/ScrollWheel",
+      "topics": []
+    },
+    {
+      "name": "subsurface-for-dirk",
+      "description": "Do not use - the real upstream is  Subsurface-divelog/subsurface",
+      "language": "C++",
+      "stargazers_count": 488,
+      "forks_count": 70,
+      "size": 172897,
+      "updated_at": "2026-12-23T18:59:13Z",
+      "fork": true,
+      "html_url": "https://github.com/torvalds/subsurface-for-dirk",
+      "topics": []
+    },
+    {
+      "name": "HunspellColorize",
+      "description": "Wrapper around 'less' to colorize spelling mistakes using Hunspell",
+      "language": "C",
+      "stargazers_count": 411,
+      "forks_count": 24,
+      "size": 15,
+      "updated_at": "2026-12-23T18:58:29Z",
+      "fork": false,
+      "html_url": "https://github.com/torvalds/HunspellColorize",
+      "topics": []
+    }
+  ],
+  "briefing": {
+    "sectorTitle": "IRON KERNEL EXPANSE",
+    "spectralSummary": "Anchored by a searing Class O-9 blue hypergiant burning at 31,200K, the torvalds system radiates 271,680 stars across thirteen mapped worlds overwhelmingly forged in C. Around its colossal flagship linux orbit intimate, eccentric satellites of digital audio experiments, custom editors, and analog guitar hardware.",
+    "planetNotes": {
+      "linux": "A titanic C forge world spanning over six and a half gigabytes, holding 257,835 stars and 66,836 forks in relentless gravitational lock as the bedrock kernel of modern computing.",
+      "uemacs": "A compact, battle-tested remnant of microemacs forged from private modifications that still tracks a steady 2,224-star orbit.",
+      "AudioNoise": "A crackling inner forge world where raw C routines sculpt digital audio waves into unpredictable sonic atmospheres.",
+      "GuitarPedal": "A rugged experimental satellite documenting Linus Torvalds charting the unfamiliar terrain of analog circuitry across 2,579 glowing stars.",
+      "subsurface-for-dirk": "Do not use - the real upstream is  Subsurface-divelog/subsurface"
+    },
+    "soloScript": "Behold the Iron Kernel Expanse, anchored by Linus Torvalds, a blazing blue hypergiant burning at thirty-one thousand kelvin. <short pause> Dominating the system is linux, a colossal C forge world holding over two hundred fifty-seven thousand stars. <short pause> Closer in, Audio Noise, Guitar Pedal, and micro emacs reveal the tinkerer behind modern computing.",
+    "duetTurns": [
+      {
+        "speaker": "Nova",
+        "style": "awed, crisp",
+        "text": "Locking sensors on the torvalds system. At seventy-seven percent C, linux alone warps orbital gravity with over sixty-six thousand forks."
+      },
+      {
+        "speaker": "Orion",
+        "style": "warm, intrigued",
+        "text": "Yet look past the monolith, Nova. Audio Noise and Guitar Pedal sit right beside it, pure analog curiosity."
+      },
+      {
+        "speaker": "Nova",
+        "style": "amused, analytical",
+        "text": "Even 1590A drifts out there as an amber gas giant of OpenSCAD pedal hardware."
+      },
+      {
+        "speaker": "Orion",
+        "style": "reflective, resonant",
+        "text": "<short pause> A hypergiant that built the modern kernel, still tinkering in the workshop."
+      }
+    ]
+  },
+  "audioUrls": {
+    "solo": "/featured/torvalds-solo.wav"
+  },
+  "soloVoice": "Charon",
+  "generatedAt": "2026-12-25T17:45:09.263Z"
+}
