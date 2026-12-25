@@ -25,6 +25,7 @@ const state = {
   constellationsVisible: true,
   selectedPlanet: null,
   cinemaActive: false,
+  telemetryDrawerOpen: false,
   studioKey: '', // Stored strictly in browser memory for the current session
   hasServerLiveNarrator: false,
   loadToken: 0,
@@ -44,6 +45,11 @@ const el = {
   exitCinemaBtn: document.getElementById('exit-cinema-btn'),
   cinemaSectorLabel: document.getElementById('cinema-sector-label'),
   cinemaSubtitle: document.getElementById('cinema-subtitle'),
+
+  telemetryDrawer: document.getElementById('telemetry-drawer'),
+  mobileTelemetryBtn: document.getElementById('mobile-telemetry-btn'),
+  closeTelemetryBtn: document.getElementById('close-telemetry-btn'),
+  sheetBackdrop: document.getElementById('sheet-backdrop'),
 
   systemView: document.getElementById('system-telemetry-view'),
   planetView: document.getElementById('planet-telemetry-view'),
@@ -99,6 +105,18 @@ const galaxyScene = new GalaxyScene(el.canvas, el.labelsLayer, {
   onSelectPlanet: (planet) => showPlanetTelemetry(planet),
   onCinemaEnd: () => exitCinemaMode(),
 });
+
+function isMobileViewport() {
+  return window.matchMedia('(max-width: 768px)').matches;
+}
+
+function setMobileDrawerOpen(open) {
+  state.telemetryDrawerOpen = Boolean(open);
+  el.telemetryDrawer?.classList.toggle('is-sheet-open', state.telemetryDrawerOpen);
+  el.mobileTelemetryBtn?.classList.toggle('is-active', state.telemetryDrawerOpen);
+  el.mobileTelemetryBtn?.setAttribute('aria-expanded', String(state.telemetryDrawerOpen));
+  el.sheetBackdrop?.classList.toggle('is-hidden', !state.telemetryDrawerOpen);
+}
 
 function showToast(msg) {
   if (state.toastTimer) clearTimeout(state.toastTimer);
@@ -223,6 +241,10 @@ function showPlanetTelemetry(planet) {
   el.planetLang.textContent = planet.language;
   el.planetOrbitAu.textContent = `${(planet.orbitRadius / 10).toFixed(2)} AU`;
   el.planetRepoLink.href = planet.html_url;
+
+  if (isMobileViewport()) {
+    setMobileDrawerOpen(true);
+  }
 }
 
 function renderIdleCaption() {
@@ -286,6 +308,9 @@ async function loadExplorer(username, { triggerWarp = true } = {}) {
   if (!clean) return;
   const token = ++state.loadToken;
 
+  if (isMobileViewport()) {
+    setMobileDrawerOpen(false);
+  }
   audio.stopNarration();
   setPlayUi(false, 'SYNCING');
   setLoading(true, `Charting @${clean}...`);
@@ -517,6 +542,9 @@ async function enterCinemaMode() {
   state.cinemaActive = true;
   document.body.classList.add('is-cinema');
   el.studioKeyPopover.classList.add('is-hidden');
+  if (isMobileViewport()) {
+    setMobileDrawerOpen(false);
+  }
 
   let duration = 22;
   if (!audio.isPlaying) {
@@ -584,7 +612,20 @@ function renderLoop() {
 // Event Bindings
 el.form.addEventListener('submit', (e) => {
   e.preventDefault();
+  el.input.blur();
   loadExplorer(el.input.value);
+});
+
+el.mobileTelemetryBtn?.addEventListener('click', () => {
+  setMobileDrawerOpen(!state.telemetryDrawerOpen);
+});
+
+el.closeTelemetryBtn?.addEventListener('click', () => {
+  setMobileDrawerOpen(false);
+});
+
+el.sheetBackdrop?.addEventListener('click', () => {
+  setMobileDrawerOpen(false);
 });
 
 el.presets.forEach((btn) => {
@@ -637,6 +678,9 @@ el.resetCameraBtn.addEventListener('click', () => {
   if (state.galaxy && state.briefing) {
     renderSystemTelemetry(state.galaxy, state.briefing);
   }
+  if (isMobileViewport()) {
+    setMobileDrawerOpen(false);
+  }
 });
 
 el.ambientBtn.addEventListener('click', () => {
@@ -681,6 +725,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (state.cinemaActive) {
       exitCinemaMode();
+    } else if (state.telemetryDrawerOpen) {
+      setMobileDrawerOpen(false);
     } else if (!el.studioKeyPopover.classList.contains('is-hidden')) {
       el.studioKeyPopover.classList.add('is-hidden');
     }

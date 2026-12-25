@@ -2,8 +2,8 @@
 
 > An interactive 3D Keplerian Developer Star Atlas that turns any GitHub username into a living orbital star system — complete with audio-reactive GLSL stellar shaders, AI-authored cosmic cartography, expressive single- and multi-speaker voice narration, and a one-click **Cinema Tour** camera director.
 
-**Live Observatory:** [https://flashy-25rip66kqq-nw.a.run.app](https://flashy-25rip66kqq-nw.a.run.app)  
-**Default Sector:** [`?user=Basil-Ismail`](https://flashy-25rip66kqq-nw.a.run.app/?user=Basil-Ismail) (`PROTON CORE EXPANSE`)
+**Live Observatory:** [https://proton-atlas.cloud.run](https://proton-atlas.cloud.run) *(also active at [flashy-25rip66kqq-nw.a.run.app](https://flashy-25rip66kqq-nw.a.run.app))*  
+**Default Sector:** [`?user=Basil-Ismail`](https://proton-atlas.cloud.run/?user=Basil-Ismail) (`PROTON CORE EXPANSE`)
 
 ---
 

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>PROTON ATLAS — 3D Developer Star Atlas</title>
     <meta
       name="description"
@@ -89,6 +89,21 @@
 
       <div class="hud-actions">
         <button
+          id="mobile-telemetry-btn"
+          type="button"
+          class="icon-action mobile-only-btn"
+          title="Open star system details"
+          aria-expanded="false"
+          aria-controls="telemetry-drawer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 8h.01" stroke-linecap="round" />
+          </svg>
+          <span>Info</span>
+        </button>
+
+        <button
           id="toggle-constellations-btn"
           type="button"
           class="icon-action is-active"
@@ -127,8 +142,16 @@
       </div>
     </header>
 
-    <!-- Celestial Telemetry Drawer (Right) -->
+    <div id="sheet-backdrop" class="sheet-backdrop is-hidden" aria-hidden="true"></div>
+
+    <!-- Celestial Telemetry Drawer (Right on Desktop, Slide-Up Sheet on Mobile) -->
     <aside id="telemetry-drawer" class="telemetry-panel" aria-live="polite">
+      <div class="sheet-header-bar">
+        <span class="sheet-grab-pill" aria-hidden="true"></span>
+        <button id="close-telemetry-btn" type="button" class="sheet-close-btn mobile-only-btn" aria-label="Close details sheet">
+          Close
+        </button>
+      </div>
       <div id="system-telemetry-view" class="telemetry-view">
         <div class="telemetry-head">
           <div class="avatar-ring">

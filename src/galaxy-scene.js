@@ -316,8 +316,9 @@ export class GalaxyScene {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#05070B');
 
-    this.camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 700);
-    this.camera.position.set(0, 26, 48);
+    this.camera = new THREE.PerspectiveCamera(48, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 700);
+    const homePos = this.getHomeCameraPosition();
+    this.camera.position.copy(homePos);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -349,8 +350,12 @@ export class GalaxyScene {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.055;
     this.controls.minDistance = 4.2;
-    this.controls.maxDistance = 115;
+    this.controls.maxDistance = 135;
     this.controls.maxPolarAngle = Math.PI * 0.88;
+    const isNarrow = window.innerWidth <= 768;
+    this.controls.rotateSpeed = isNarrow ? 0.82 : 1.0;
+    this.controls.enablePan = !isNarrow;
+    this._wasPortrait = window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
 
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2(-10, -10);
@@ -797,6 +802,24 @@ export class GalaxyScene {
     this._updateOrbitHighlights();
   }
 
+  getHomeCameraPosition() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    if (aspect < 0.8) {
+      return new THREE.Vector3(0, 38, 72);
+    }
+    if (aspect < 1.15) {
+      return new THREE.Vector3(0, 31, 58);
+    }
+    return new THREE.Vector3(0, 26, 48);
+  }
+
+  getPortraitScale() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    if (aspect < 0.8) return 1.48;
+    if (aspect < 1.15) return 1.2;
+    return 1.0;
+  }
+
   resetCamera(smooth = true) {
     this.selectedPlanetId = null;
     this.cinemaFocusId = null;
@@ -806,13 +829,14 @@ export class GalaxyScene {
     }
     this._updateOrbitHighlights();
 
+    const homePos = this.getHomeCameraPosition();
     if (smooth) {
-      this.desiredCamPos = new THREE.Vector3(0, 26, 48);
+      this.desiredCamPos = homePos;
       this.cameraLerpActive = true;
     } else {
       this.desiredCamPos = null;
       this.cameraLerpActive = false;
-      this.camera.position.set(0, 26, 48);
+      this.camera.position.copy(homePos);
       this.controls.target.set(0, 0, 0);
       this.controls.update();
     }
@@ -849,11 +873,23 @@ export class GalaxyScene {
   _bindEvents() {
     this._onResize = () => {
       const w = window.innerWidth;
-      const h = window.innerHeight;
+      const h = Math.max(1, window.innerHeight);
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(w, h);
       this.composer?.setSize(w, h);
+
+      const isNarrow = w <= 768;
+      this.controls.rotateSpeed = isNarrow ? 0.82 : 1.0;
+      this.controls.enablePan = !isNarrow;
+
+      const isPortrait = w / h < 0.85;
+      if (isPortrait !== this._wasPortrait) {
+        this._wasPortrait = isPortrait;
+        if (!this.selectedPlanetId && !this.cinemaActive) {
+          this.resetCamera(true);
+        }
+      }
     };
 
     this._onPointerMove = (e) => {
@@ -885,7 +921,8 @@ export class GalaxyScene {
       if (this.cinemaActive) return;
       const dx = e.clientX - this.pointerDownPos.x;
       const dy = e.clientY - this.pointerDownPos.y;
-      if (Math.hypot(dx, dy) > 6) return;
+      const maxTapSlop = e.pointerType === 'touch' ? 12 : 6;
+      if (Math.hypot(dx, dy) > maxTapSlop) return;
 
       const rect = this.canvas.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -913,18 +950,19 @@ export class GalaxyScene {
     // Shot 1 (0 -> 0.22): High-inclination sweeping orbital reveal
     // Shot 2 (0.22 -> 0.78): Fly closely past top 3 flagship repository planets
     // Shot 3 (0.78 -> 1.00): Heroic crane pullback framing full system
+    const pScale = this.getPortraitScale();
     let desiredTarget = this.tmpVec.set(0, 0, 0);
     let camX = 0;
-    let camY = 26;
-    let camZ = 48;
+    let camY = 26 * pScale;
+    let camZ = 48 * pScale;
     let activeFocus = null;
 
     if (tNorm < 0.22) {
       const p = tNorm / 0.22;
       const ang = -0.35 + p * 0.95;
-      const rad = 52 - p * 10;
+      const rad = (52 - p * 10) * pScale;
       camX = Math.sin(ang) * rad;
-      camY = 24 - p * 10;
+      camY = (24 - p * 10) * pScale;
       camZ = Math.cos(ang) * rad;
     } else if (tNorm < 0.78 && this.cinemaTargets.length > 0) {
       const segNorm = (tNorm - 0.22) / 0.56;
@@ -941,17 +979,17 @@ export class GalaxyScene {
         const outDir = this.tmpWorld.clone().normalize();
         const tangent = new THREE.Vector3(-outDir.z, 0, outDir.x);
         const sweep = (localT - 0.5) * 4.4;
-        const dist = Math.max(5.2, entry.data.planetRadius * 4.5);
+        const dist = Math.max(5.2, entry.data.planetRadius * 4.5) * pScale;
         camX = this.tmpWorld.x + outDir.x * dist + tangent.x * sweep;
-        camY = this.tmpWorld.y + entry.data.planetRadius * 1.4 + 1.2;
+        camY = this.tmpWorld.y + entry.data.planetRadius * 1.4 + 1.2 * pScale;
         camZ = this.tmpWorld.z + outDir.z * dist + tangent.z * sweep;
       }
     } else {
       const p = Math.min(1, (tNorm - 0.78) / 0.22);
       const ang = 0.65 + p * 0.55;
-      const rad = 32 + p * 22;
+      const rad = (32 + p * 22) * pScale;
       camX = Math.sin(ang) * rad;
-      camY = 12 + p * 18;
+      camY = (12 + p * 18) * pScale;
       camZ = Math.cos(ang) * rad;
     }
 
@@ -972,10 +1010,19 @@ export class GalaxyScene {
   _updateLabels() {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const isNarrow = w <= 768;
+
+    const topHudEl = !this.cinemaActive ? document.getElementById('top-hud') : null;
+    const narratorEl = !this.cinemaActive ? document.getElementById('narrator-console') : null;
     const drawerEl = !this.cinemaActive ? document.getElementById('telemetry-drawer') : null;
-    const drawerRect = drawerEl && getComputedStyle(drawerEl).display !== 'none'
-      ? drawerEl.getBoundingClientRect()
-      : null;
+
+    const topLimit = topHudEl ? topHudEl.getBoundingClientRect().bottom + 14 : 68;
+    const bottomLimit = narratorEl ? narratorEl.getBoundingClientRect().top - 10 : h - 32;
+    const drawerOpenOrDesktop =
+      drawerEl &&
+      getComputedStyle(drawerEl).display !== 'none' &&
+      (!isNarrow || drawerEl.classList.contains('is-sheet-open'));
+    const drawerRect = drawerOpenOrDesktop ? drawerEl.getBoundingClientRect() : null;
 
     for (const [id, el] of this.labelElements.entries()) {
       const entry = this.planetById.get(id);
@@ -987,12 +1034,17 @@ export class GalaxyScene {
       const inFront = this.tmpWorld.z < 1 && this.tmpWorld.z > -1;
       const sx = (this.tmpWorld.x * 0.5 + 0.5) * w;
       const sy = (-this.tmpWorld.y * 0.5 + 0.5) * h;
+
       const overlapsDrawer =
         drawerRect &&
-        sx > drawerRect.left - 74 &&
-        sy > drawerRect.top - 10 &&
-        sy < drawerRect.bottom + 20;
-      const onScreen = inFront && sx > 20 && sx < w - 20 && sy > 76 && sy < h - 32 && !overlapsDrawer;
+        (isNarrow
+          ? sy > drawerRect.top - 16
+          : sx > drawerRect.left - 74 &&
+            sy > drawerRect.top - 10 &&
+            sy < drawerRect.bottom + 20);
+      const minY = this.cinemaActive ? 76 : topLimit;
+      const maxY = this.cinemaActive ? h - 108 : bottomLimit;
+      const onScreen = inFront && sx > 28 && sx < w - 28 && sy > minY && sy < maxY && !overlapsDrawer;
 
       if (!onScreen) {
         el.style.opacity = '0';
@@ -1118,12 +1170,13 @@ export class GalaxyScene {
         entry.pivot.getWorldPosition(this.tmpWorld);
         this.controls.target.lerp(this.tmpWorld, Math.min(1, dt * 4.5));
         if (this.cameraLerpActive) {
+          const pScale = this.getPortraitScale();
           const out = this.tmpWorld.clone().normalize();
-          const dist = Math.max(5.5, entry.data.planetRadius * 4.8);
+          const dist = Math.max(5.5, entry.data.planetRadius * 4.8) * pScale;
           const goalPos = this.tmpWorld
             .clone()
             .addScaledVector(out, dist)
-            .add(new THREE.Vector3(0, entry.data.planetRadius * 1.3 + 1.5, 0));
+            .add(new THREE.Vector3(0, entry.data.planetRadius * 1.3 + 1.5 * pScale, 0));
           this.camera.position.lerp(goalPos, Math.min(1, dt * 3.1));
           if (this.camera.position.distanceTo(goalPos) < 0.25) {
             this.cameraLerpActive = false;
