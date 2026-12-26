@@ -189,34 +189,54 @@ function renderSystemTelemetry(galaxy, briefing) {
   el.metricFollowers.textContent = formatCompactNumber(stats.followers);
   el.mappedWorlds.textContent = `${stats.mappedWorlds} WORLDS`;
 
-  // Language spectrum bar + legend
-  el.spectrumBar.innerHTML = '';
-  el.spectrumLegend.innerHTML = '';
-  for (const lang of stats.languages) {
-    const seg = document.createElement('div');
-    seg.className = 'spectrum-seg';
-    seg.style.width = `${Math.max(4, lang.share)}%`;
-    seg.style.background = lang.color;
-    el.spectrumBar.appendChild(seg);
+  // Language spectrum bar + legend (safe DOM nodes + 0-repo empty state)
+  el.spectrumBar.textContent = '';
+  el.spectrumLegend.textContent = '';
+  if (stats.languages.length === 0) {
+    const emptySpec = document.createElement('span');
+    emptySpec.className = 'legend-item';
+    emptySpec.textContent = 'Uncharted spectrum';
+    el.spectrumLegend.appendChild(emptySpec);
+  } else {
+    for (const lang of stats.languages) {
+      const seg = document.createElement('div');
+      seg.className = 'spectrum-seg';
+      seg.style.width = `${Math.max(4, lang.share)}%`;
+      seg.style.background = lang.color;
+      el.spectrumBar.appendChild(seg);
 
-    const item = document.createElement('span');
-    item.className = 'legend-item';
-    item.innerHTML = `<span class="legend-dot" style="background:${lang.color}"></span>${lang.name} ${lang.share}%`;
-    el.spectrumLegend.appendChild(item);
+      const item = document.createElement('span');
+      item.className = 'legend-item';
+      const dot = document.createElement('span');
+      dot.className = 'legend-dot';
+      dot.style.background = lang.color;
+      item.append(dot, document.createTextNode(`${lang.name} ${lang.share}%`));
+      el.spectrumLegend.appendChild(item);
+    }
   }
 
-  // Flagship quick-focus buttons
-  el.flagshipBtns.innerHTML = '';
-  for (const fp of flagships) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'flagship-btn';
-    btn.innerHTML = `<span class="legend-dot" style="background:${fp.archetype.primaryColor}"></span>${fp.name}`;
-    btn.addEventListener('click', () => {
-      galaxyScene.focusPlanet(fp.id);
-      showPlanetTelemetry(fp);
-    });
-    el.flagshipBtns.appendChild(btn);
+  // Flagship quick-focus buttons (safe DOM nodes + 0-repo empty state)
+  el.flagshipBtns.textContent = '';
+  if (flagships.length === 0) {
+    const emptyFlag = document.createElement('span');
+    emptyFlag.className = 'mono-dim';
+    emptyFlag.textContent = 'No public repositories charted yet.';
+    el.flagshipBtns.appendChild(emptyFlag);
+  } else {
+    for (const fp of flagships) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'flagship-btn';
+      const dot = document.createElement('span');
+      dot.className = 'legend-dot';
+      dot.style.background = fp.archetype.primaryColor;
+      btn.append(dot, document.createTextNode(fp.name));
+      btn.addEventListener('click', () => {
+        galaxyScene.focusPlanet(fp.id);
+        showPlanetTelemetry(fp);
+      });
+      el.flagshipBtns.appendChild(btn);
+    }
   }
 }
 
@@ -247,65 +267,114 @@ function showPlanetTelemetry(planet) {
   }
 }
 
+function renderCaptionNode(speaker, text) {
+  el.caption.textContent = '';
+  if (speaker) {
+    const tag = document.createElement('span');
+    tag.className = speaker === 'Orion' ? 'caption-speaker is-orion' : 'caption-speaker';
+    tag.textContent = `${speaker.toUpperCase()}:`;
+    el.caption.append(tag, document.createTextNode(text));
+    el.cinemaSubtitle.textContent = `${speaker.toUpperCase()} — ${text}`;
+  } else {
+    el.caption.textContent = text;
+    el.cinemaSubtitle.textContent = text;
+  }
+}
+
 function renderIdleCaption() {
   if (!state.briefing) return;
   const cues = buildCaptionCues(state.briefing, state.voiceMode);
   if (cues.length > 0) {
     const first = cues[0];
-    if (first.speaker) {
-      el.caption.innerHTML = `<span class="caption-speaker ${first.speaker === 'Orion' ? 'is-orion' : ''}">${first.speaker.toUpperCase()}:</span>${first.text}`;
-      el.cinemaSubtitle.textContent = `${first.speaker.toUpperCase()}: ${first.text}`;
-    } else {
-      el.caption.textContent = first.text;
-      el.cinemaSubtitle.textContent = first.text;
-    }
+    renderCaptionNode(first.speaker, first.text);
   } else {
     el.caption.textContent = 'Select Play to hear the orbital briefing for this star system.';
   }
 }
 
+const USERNAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
+
+function normalizeHandle(raw) {
+  let cleaned = String(raw || '').trim();
+  cleaned = cleaned.replace(/^https?:\/\/(www\.)?github\.com\//i, '');
+  cleaned = cleaned.replace(/^(www\.)?github\.com\//i, '');
+  cleaned = cleaned.split(/[?#]/)[0].split('/')[0];
+  cleaned = cleaned.replace(/^@+/, '').trim();
+  return cleaned;
+}
+
 async function fetchExplorerData(username) {
-  const clean = username.trim().replace(/^@/, '');
-  // 1) Try our backend first (serves pre-baked featured JSON at 0ms + cached live lookups)
-  try {
-    const res = await fetch(`/api/github/${encodeURIComponent(clean)}`);
-    if (res.ok) {
-      return await res.json();
+  const clean = normalizeHandle(username);
+  if (!USERNAME_RE.test(clean)) {
+    throw new Error('Enter a valid GitHub username (letters, numbers, single hyphens).');
+  }
+  const slug = clean.toLowerCase();
+
+  // 1) Pre-generated featured systems load statically with zero API quota usage
+  if (Object.prototype.hasOwnProperty.call(PRESET_HANDLES, slug)) {
+    try {
+      const staticRes = await fetch(`/featured/${encodeURIComponent(slug)}.json`);
+      if (staticRes.ok) {
+        return await staticRes.json();
+      }
+    } catch {
+      // Fall through to backend
     }
-    if (res.status === 404) {
-      const errBody = await res.json().catch(() => ({}));
-      throw new Error(errBody.error || `GitHub callsign "@${clean}" not found.`);
+    const apiRes = await fetch(`/api/github/${encodeURIComponent(slug)}`);
+    if (apiRes.ok) {
+      return await apiRes.json();
+    }
+  }
+
+  // 2) For custom handles, fetch directly from GitHub in the visitor's browser FIRST
+  //    so each LinkedIn visitor uses their own 60 req/hr IP quota instead of Cloud Run's shared IP.
+  try {
+    const headers = { Accept: 'application/vnd.github+json' };
+    const [uRes, rRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, { headers }),
+      fetch(`https://api.github.com/users/${encodeURIComponent(clean)}/repos?per_page=40&sort=updated`, { headers }),
+    ]);
+    if (uRes.status === 404) {
+      throw new Error(`GitHub callsign "@${clean}" not found.`);
+    }
+    if (uRes.ok) {
+      return {
+        user: await uRes.json(),
+        repos: rRes.ok ? await rRes.json() : [],
+        source: 'browser',
+      };
     }
   } catch (err) {
     if (err.message && err.message.includes('not found')) throw err;
   }
 
-  // 2) Direct browser GitHub REST API fallback
-  const headers = { Accept: 'application/vnd.github+json' };
-  const [uRes, rRes] = await Promise.all([
-    fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, { headers }),
-    fetch(`https://api.github.com/users/${encodeURIComponent(clean)}/repos?per_page=40&sort=updated`, { headers }),
-  ]);
-  if (uRes.status === 404) {
-    throw new Error(`GitHub callsign "@${clean}" not found.`);
+  // 3) Fallback to backend cached proxy if direct browser request hits CORS/network/403
+  const res = await fetch(`/api/github/${encodeURIComponent(clean)}`);
+  if (res.ok) {
+    return await res.json();
   }
-  if (!uRes.ok) {
-    throw new Error(
-      uRes.status === 403
-        ? 'GitHub rate limit reached. Try a featured star system or retry in a minute.'
-        : 'Unable to contact GitHub star chart feed.'
-    );
+  if (res.status === 404) {
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error(errBody.error || `GitHub callsign "@${clean}" not found.`);
   }
-  return {
-    user: await uRes.json(),
-    repos: rRes.ok ? await rRes.json() : [],
-    source: 'browser',
-  };
+  if (res.status === 400) {
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error(errBody.error || 'Enter a valid GitHub username.');
+  }
+  throw new Error(
+    res.status === 429
+      ? 'GitHub rate limit reached. Try a featured star system or retry shortly.'
+      : 'Unable to contact GitHub star chart feed.'
+  );
 }
 
 async function loadExplorer(username, { triggerWarp = true } = {}) {
-  const clean = String(username || '').trim().replace(/^@/, '');
+  const clean = normalizeHandle(username);
   if (!clean) return;
+  if (!USERNAME_RE.test(clean)) {
+    showToast('Enter a valid GitHub username (letters, numbers, single hyphens).');
+    return;
+  }
   const token = ++state.loadToken;
 
   if (isMobileViewport()) {
@@ -597,14 +666,7 @@ function renderLoop() {
   if (metrics.isPlaying) {
     const cue = audio.getCurrentCue();
     if (cue) {
-      if (cue.speaker) {
-        const cls = cue.speaker === 'Orion' ? 'is-orion' : '';
-        el.caption.innerHTML = `<span class="caption-speaker ${cls}">${cue.speaker.toUpperCase()}:</span>${cue.text}`;
-        el.cinemaSubtitle.textContent = `${cue.speaker.toUpperCase()} — ${cue.text}`;
-      } else {
-        el.caption.textContent = cue.text;
-        el.cinemaSubtitle.textContent = cue.text;
-      }
+      renderCaptionNode(cue.speaker, cue.text);
     }
   }
 }
@@ -729,6 +791,7 @@ document.addEventListener('keydown', (e) => {
       setMobileDrawerOpen(false);
     } else if (!el.studioKeyPopover.classList.contains('is-hidden')) {
       el.studioKeyPopover.classList.add('is-hidden');
+      el.studioKeyBtn.setAttribute('aria-expanded', 'false');
     }
     return;
   }

@@ -526,7 +526,7 @@ export class GalaxyScene {
         }
       });
     }
-    this.labelsLayer.innerHTML = '';
+    this.labelsLayer.textContent = '';
     this.labelElements.clear();
     this.planetEntries = [];
     this.planetById.clear();
@@ -741,11 +741,16 @@ export class GalaxyScene {
         btn.type = 'button';
         btn.className = 'planet-callout';
         btn.dataset.planetId = p.id;
-        btn.innerHTML = `
-          <span class="planet-callout-dot" style="background:${p.archetype.primaryColor}"></span>
-          <span class="planet-callout-name">${p.name}</span>
-          <span class="planet-callout-lang">${p.archetype.shortLabel}</span>
-        `;
+        const dot = document.createElement('span');
+        dot.className = 'planet-callout-dot';
+        dot.style.background = p.archetype.primaryColor;
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'planet-callout-name';
+        nameSpan.textContent = p.name;
+        const langSpan = document.createElement('span');
+        langSpan.className = 'planet-callout-lang';
+        langSpan.textContent = p.archetype.shortLabel;
+        btn.append(dot, nameSpan, langSpan);
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           this.focusPlanet(p.id);
@@ -940,10 +945,15 @@ export class GalaxyScene {
       }
     };
 
+    this._onContextLost = (e) => {
+      e.preventDefault();
+    };
+
     window.addEventListener('resize', this._onResize);
     this.canvas.addEventListener('pointermove', this._onPointerMove);
     this.canvas.addEventListener('pointerdown', this._onPointerDown);
     this.canvas.addEventListener('pointerup', this._onPointerUp);
+    this.canvas.addEventListener('webglcontextlost', this._onContextLost, false);
   }
 
   _updateCinemaCamera(tNorm, dt) {

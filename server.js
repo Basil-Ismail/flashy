@@ -122,7 +122,19 @@ function trimRepos(repos) {
 }
 
 const app = express();
+app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 app.use(express.json({ limit: '256kb' }));
+app.use((err, _req, res, next) => {
+  if (err && (err.type === 'entity.parse.failed' || err instanceof SyntaxError)) {
+    return res.status(400).json({ error: 'Invalid JSON body.' });
+  }
+  return next(err);
+});
 
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -326,18 +338,22 @@ app.post('/api/narrate', async (req, res) => {
   }
 });
 
-// Serve built production bundle first, fallback to public/ in local dev
+// Serve built production bundle with tiered Cache-Control headers
 if (fs.existsSync(DIST_DIR)) {
-  app.use(express.static(DIST_DIR));
+  app.use('/assets', express.static(path.join(DIST_DIR, 'assets'), { maxAge: '365d', immutable: true }));
+  app.use('/featured', express.static(path.join(DIST_DIR, 'featured'), { maxAge: '7d' }));
+  app.use(express.static(DIST_DIR, { maxAge: '1d', index: false }));
 }
 if (fs.existsSync(PUBLIC_DIR)) {
-  app.use(express.static(PUBLIC_DIR));
+  app.use('/featured', express.static(path.join(PUBLIC_DIR, 'featured'), { maxAge: '7d' }));
+  app.use(express.static(PUBLIC_DIR, { maxAge: '1d', index: false }));
 }
 
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
   const distIndex = path.join(DIST_DIR, 'index.html');
   if (fs.existsSync(distIndex)) {
+    res.setHeader('Cache-Control', 'no-cache');
     return res.sendFile(distIndex);
   }
   return res.status(503).send('Observatory build not found. Run npm run build first.');

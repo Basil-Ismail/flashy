@@ -157,6 +157,9 @@ export class AudioController {
     if (!ctx) {
       return this.playSpeechFallback(cues, onEnd, token);
     }
+    if (ctx.state === 'suspended') {
+      await ctx.resume().catch(() => {});
+    }
 
     const buf = await this.loadAudioBufferFromUrl(url);
     if (token !== this.playToken) return 0;
@@ -172,6 +175,9 @@ export class AudioController {
     const ctx = this.ensureContext();
     if (!ctx) {
       return this.playSpeechFallback(cues, onEnd, token);
+    }
+    if (ctx.state === 'suspended') {
+      await ctx.resume().catch(() => {});
     }
 
     const raw = decodeBase64ToArrayBuffer(base64);
@@ -233,6 +239,10 @@ export class AudioController {
 
     const finish = () => {
       if (token !== this.playToken) return;
+      if (this.speechTimer) {
+        clearTimeout(this.speechTimer);
+        this.speechTimer = null;
+      }
       this.isPlaying = false;
       this.usingSpeechFallback = false;
       this._duckAmbient(false);
@@ -251,6 +261,8 @@ export class AudioController {
         utter.pitch = 0.92;
         utter.onend = finish;
         utter.onerror = finish;
+        // Safety watchdog in case a mobile browser drops speechSynthesis onend
+        this.speechTimer = setTimeout(finish, (this.speechEstimatedSec + 4) * 1000);
         window.speechSynthesis.speak(utter);
       } catch {
         this.speechTimer = setTimeout(finish, this.speechEstimatedSec * 1000);
