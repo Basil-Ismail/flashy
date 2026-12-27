@@ -338,25 +338,93 @@ app.post('/api/narrate', async (req, res) => {
   }
 });
 
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function setFeaturedCacheHeaders(res, filePath) {
+  if (filePath.endsWith('.json')) {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+  } else {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+  }
+}
+
+// Backwards-compatible redirect for cached JSON references pointing to legacy .wav narrations
+app.get('/featured/:file.wav', (req, res) => {
+  const safe = String(req.params.file || '').replace(/[^a-z0-9-]/gi, '');
+  if (!safe) return res.status(404).end();
+  return res.redirect(301, `/featured/${safe}.mp3`);
+});
+
 // Serve built production bundle with tiered Cache-Control headers
 if (fs.existsSync(DIST_DIR)) {
   app.use('/assets', express.static(path.join(DIST_DIR, 'assets'), { maxAge: '365d', immutable: true }));
-  app.use('/featured', express.static(path.join(DIST_DIR, 'featured'), { maxAge: '7d' }));
+  app.use('/featured', express.static(path.join(DIST_DIR, 'featured'), { setHeaders: setFeaturedCacheHeaders }));
   app.use(express.static(DIST_DIR, { maxAge: '1d', index: false }));
 }
 if (fs.existsSync(PUBLIC_DIR)) {
-  app.use('/featured', express.static(path.join(PUBLIC_DIR, 'featured'), { maxAge: '7d' }));
+  app.use('/featured', express.static(path.join(PUBLIC_DIR, 'featured'), { setHeaders: setFeaturedCacheHeaders }));
   app.use(express.static(PUBLIC_DIR, { maxAge: '1d', index: false }));
 }
 
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
   const distIndex = path.join(DIST_DIR, 'index.html');
-  if (fs.existsSync(distIndex)) {
-    res.setHeader('Cache-Control', 'no-cache');
-    return res.sendFile(distIndex);
+  if (!fs.existsSync(distIndex)) {
+    return res.status(503).send('Observatory build not found. Run npm run build first.');
   }
-  return res.status(503).send('Observatory build not found. Run npm run build first.');
+
+  const rawUser = String(req.query?.user || '').trim().replace(/^@+/, '');
+  if (rawUser && USERNAME_RE.test(rawUser)) {
+    const featured = readFeaturedPayload(rawUser.toLowerCase());
+    const login = featured?.user?.login || rawUser;
+    const sectorTitle = featured?.briefing?.sectorTitle || '';
+    const title = `@${login}'s 3D Star System — PROTON ATLAS`;
+    const desc = sectorTitle
+      ? `Explore @${login}'s ${sectorTitle} star system in 3D WebGL with narrated flyby tours on PROTON ATLAS.`
+      : `Explore @${login}'s GitHub repositories as a live 3D Keplerian star system on PROTON ATLAS.`;
+    const pageUrl = `https://proton-atlas.cloud.run/?user=${encodeURIComponent(login)}`;
+
+    const safeLogin = escapeHtmlAttr(login);
+    const safeTitle = escapeHtmlAttr(title);
+    const safeDesc = escapeHtmlAttr(desc);
+    const safeUrl = escapeHtmlAttr(pageUrl);
+
+    let html = fs.readFileSync(distIndex, 'utf8');
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>@${safeLogin}'s Star System — PROTON ATLAS</title>`);
+    html = html.replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:title" content="${safeTitle}" />`
+    );
+    html = html.replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+      `<meta name="twitter:title" content="${safeTitle}" />`
+    );
+    html = html.replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:description" content="${safeDesc}" />`
+    );
+    html = html.replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+      `<meta name="twitter:description" content="${safeDesc}" />`
+    );
+    html = html.replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:url" content="${safeUrl}" />`
+    );
+
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.type('html').send(html);
+  }
+
+  res.setHeader('Cache-Control', 'no-cache');
+  return res.sendFile(distIndex);
 });
 
 const port = Number(process.env.PORT) || 8080;

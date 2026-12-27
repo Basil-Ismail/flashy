@@ -7,6 +7,7 @@ import {
 } from '../shared/cosmic-engine.js';
 import { AudioController, buildCaptionCues } from './audio-controller.js';
 import { GalaxyScene } from './galaxy-scene.js';
+import { generateStarCardBlob } from './star-card.js';
 
 const PRESET_HANDLES = {
   'basil-ismail': 'preset-basil',
@@ -26,6 +27,7 @@ const state = {
   selectedPlanet: null,
   cinemaActive: false,
   telemetryDrawerOpen: false,
+  exportingCard: false,
   studioKey: '', // Stored strictly in browser memory for the current session
   hasServerLiveNarrator: false,
   loadToken: 0,
@@ -37,9 +39,12 @@ const el = {
   labelsLayer: document.getElementById('planet-labels-layer'),
   form: document.getElementById('username-form'),
   input: document.getElementById('username-input'),
+  clearInputBtn: document.getElementById('clear-username-btn'),
   warpBtn: document.getElementById('warp-submit-btn'),
   presets: document.querySelectorAll('.preset-chip'),
   toggleLinksBtn: document.getElementById('toggle-constellations-btn'),
+  cardExportBtn: document.getElementById('card-export-btn'),
+  drawerCardBtn: document.getElementById('drawer-card-btn'),
   shareBtn: document.getElementById('share-link-btn'),
   cinemaBtn: document.getElementById('cinema-tour-btn'),
   exitCinemaBtn: document.getElementById('exit-cinema-btn'),
@@ -410,6 +415,7 @@ async function loadExplorer(username, { triggerWarp = true } = {}) {
     }
 
     el.input.value = galaxy.user.login;
+    syncClearButton();
     updatePresetHighlight(galaxy.user.login);
     updateVoiceModeUi();
     renderSystemTelemetry(galaxy, briefing);
@@ -671,11 +677,75 @@ function renderLoop() {
   }
 }
 
+function syncClearButton() {
+  if (!el.clearInputBtn) return;
+  el.clearInputBtn.classList.toggle('is-hidden', !el.input.value.trim());
+}
+
+async function exportStarCard() {
+  if (!state.galaxy || state.exportingCard) return;
+  state.exportingCard = true;
+  if (el.cardExportBtn) el.cardExportBtn.disabled = true;
+  if (el.drawerCardBtn) el.drawerCardBtn.disabled = true;
+
+  try {
+    const { blob, filename } = await generateStarCardBlob(galaxyScene, state.galaxy, state.briefing);
+    const login = state.galaxy.user?.login || 'explorer';
+    const file = new File([blob], filename, { type: 'image/png' });
+
+    if (isMobileViewport() && navigator.share && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: `@${login}'s Star System — PROTON ATLAS`,
+          text: `Explore @${login} as a 3D GitHub star system on PROTON ATLAS`,
+          url: window.location.href,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        // Fall through to direct PNG download if share fails
+      }
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Star Card PNG saved!');
+  } catch {
+    showToast('Could not export Star Card right now.');
+  } finally {
+    state.exportingCard = false;
+    if (el.cardExportBtn) el.cardExportBtn.disabled = false;
+    if (el.drawerCardBtn) el.drawerCardBtn.disabled = false;
+  }
+}
+
 // Event Bindings
 el.form.addEventListener('submit', (e) => {
   e.preventDefault();
   el.input.blur();
   loadExplorer(el.input.value);
+});
+
+el.input.addEventListener('input', syncClearButton);
+
+el.input.addEventListener('focus', () => {
+  const val = el.input.value.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(PRESET_HANDLES, val)) {
+    el.input.select();
+  }
+});
+
+el.clearInputBtn?.addEventListener('click', () => {
+  el.input.value = '';
+  syncClearButton();
+  el.input.focus();
 });
 
 el.mobileTelemetryBtn?.addEventListener('click', () => {
@@ -703,8 +773,26 @@ el.toggleLinksBtn.addEventListener('click', () => {
   el.toggleLinksBtn.setAttribute('aria-pressed', String(state.constellationsVisible));
 });
 
+el.cardExportBtn?.addEventListener('click', exportStarCard);
+el.drawerCardBtn?.addEventListener('click', exportStarCard);
+
 el.shareBtn.addEventListener('click', async () => {
   const url = window.location.href;
+  const login = state.galaxy?.user?.login || 'Basil-Ismail';
+
+  if (isMobileViewport() && navigator.share) {
+    try {
+      await navigator.share({
+        title: `@${login} — PROTON ATLAS`,
+        text: `Explore @${login} as a 3D GitHub star system on PROTON ATLAS`,
+        url,
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
   try {
     await navigator.clipboard.writeText(url);
     showToast('Shareable orbit link copied to clipboard.');
@@ -808,6 +896,7 @@ document.addEventListener('keydown', (e) => {
 
 // Boot Sequence
 (async function init() {
+  syncClearButton();
   renderLoop();
 
   fetch('/api/health')

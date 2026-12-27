@@ -539,8 +539,8 @@
     ]
   },
   "audioUrls": {
-    "solo": "/featured/basil-ismail-solo.wav",
-    "duet": "/featured/basil-ismail-duet.wav"
+    "solo": "/featured/basil-ismail-solo.mp3",
+    "duet": "/featured/basil-ismail-duet.mp3"
   },
   "soloVoice": "Sadaltager",
   "generatedAt": "2026-12-25T17:44:46.449Z"

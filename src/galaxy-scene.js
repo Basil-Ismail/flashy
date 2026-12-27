@@ -1215,4 +1215,13 @@ export class GalaxyScene {
       this.renderer.render(this.scene, this.camera);
     }
   }
+
+  captureFrame() {
+    if (this.useBloom && this.composer) {
+      this.composer.render();
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
+    return this.canvas;
+  }
 }

@@ -320,6 +320,29 @@ kbd {
   color: var(--text-muted);
 }
 
+.btn-clear-input {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-clear-input:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
+}
+
 .btn-warp {
   height: 30px;
   padding: 0 13px;
@@ -669,6 +692,70 @@ kbd {
   color: var(--text-primary);
 }
 
+.drawer-footer-actions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-card-cta,
+.btn-github-cta {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ease-expo);
+}
+
+.btn-card-cta {
+  background: var(--amber-dim);
+  border: 1px solid rgba(247, 185, 85, 0.42);
+  color: var(--amber);
+}
+
+.btn-card-cta:hover {
+  background: rgba(247, 185, 85, 0.28);
+  border-color: rgba(247, 185, 85, 0.65);
+  color: #fff2d6;
+  transform: translateY(-1px);
+}
+
+.btn-card-cta:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.btn-github-cta {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.btn-github-cta:hover {
+  background: var(--bg-hover);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translateY(-1px);
+}
+
 /* Planet Detail Sub-view */
 .planet-head-row {
   display: flex;
@@ -908,6 +995,10 @@ kbd {
 
 .mini-icon-btn.is-active {
   color: var(--amber);
+}
+
+.mini-icon-link {
+  text-decoration: none;
 }
 
 .caption-strip {
@@ -1188,6 +1279,46 @@ body.is-cinema .cinema-bar {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1280px) and (min-width: 769px) {
+  .hud-top {
+    left: 16px;
+    right: 16px;
+    gap: 8px;
+  }
+
+  .brand-copy h1 {
+    font-size: 15px;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .search-shell {
+    min-width: 170px;
+    max-width: 224px;
+    flex: 1 1 190px;
+  }
+
+  .preset-chip {
+    padding: 0 7.5px;
+    font-size: 10px;
+  }
+
+  .icon-action {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 10.5px;
+  }
+
+  .btn-cinema {
+    padding: 0 13px;
+    gap: 6px;
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 1180px) {
   .hud-top {
     flex-wrap: wrap;
@@ -1528,9 +1659,18 @@ body.is-cinema .cinema-bar {
 }
 
 @media (max-width: 440px) {
+  .brand-lockup {
+    gap: 7px;
+  }
+
+  .brand-emblem {
+    width: 22px;
+    height: 22px;
+  }
+
   .brand-copy h1 {
-    font-size: 12.5px;
-    letter-spacing: 0.1em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
   }
 
   .hud-actions {
@@ -1538,8 +1678,8 @@ body.is-cinema .cinema-bar {
   }
 
   .icon-action {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .btn-cinema span {
@@ -1547,8 +1687,8 @@ body.is-cinema .cinema-bar {
   }
 
   .btn-cinema {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     justify-content: center;
   }
@@ -1559,15 +1699,40 @@ body.is-cinema .cinema-bar {
     height: 28px;
   }
 
+  .narrator-top {
+    gap: 8px;
+  }
+
+  .btn-play {
+    width: 38px;
+    height: 38px;
+  }
+
+  .narrator-title-row {
+    gap: 4px;
+  }
+
   .narrator-title-row .mono-kicker {
-    font-size: 9px;
-    letter-spacing: 0.08em;
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .audio-status {
-    font-size: 8.5px;
+    font-size: 8px;
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .narrator-utility {
+    gap: 4px;
+  }
+
+  .mini-icon-btn {
+    width: 28px;
+    height: 28px;
   }
 
   .voice-label-full {
@@ -1594,49 +1759,81 @@ body.is-cinema .cinema-bar {
 /* Compact Desktop Height (e.g. 1200x630 LinkedIn Preview) */
 @media (max-height: 690px) and (min-width: 769px) {
   .telemetry-panel {
-    top: 74px;
-    max-height: calc(100dvh - 134px);
-    padding: 15px 16px;
+    top: 68px;
+    max-height: calc(100dvh - 122px);
+    padding: 11px 14px;
   }
 
   .avatar-ring {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .identity-meta h2 {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .sector-title {
-    margin: 11px 0 4px;
+    margin: 8px 0 3px;
   }
 
   .summary-copy {
-    font-size: 11.7px;
-    line-height: 1.42;
+    font-size: 11px;
+    line-height: 1.33;
   }
 
   .metric-row {
-    margin-top: 11px;
+    margin-top: 8px;
   }
 
   .metric-cell {
-    padding: 7px 6px;
+    padding: 5px 4px;
   }
 
   .metric-val {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .spectrum-block,
   .flagship-list-block {
-    margin-top: 11px;
+    margin-top: 8px;
+  }
+
+  .spectrum-header {
+    margin-bottom: 5px;
+  }
+
+  .spectrum-legend {
+    margin-top: 5px;
+    gap: 3px 9px;
+  }
+
+  .legend-item {
+    font-size: 9.8px;
+  }
+
+  .flagship-list-block {
+    gap: 5px;
+  }
+
+  .flagship-chips {
+    gap: 4px;
   }
 
   .flagship-btn {
-    padding: 4px 8px;
-    font-size: 10px;
+    padding: 3px 7px;
+    font-size: 9.8px;
+  }
+
+  .drawer-footer-actions {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .btn-card-cta,
+  .btn-github-cta {
+    height: 31px;
+    font-size: 10.8px;
   }
 }
 
